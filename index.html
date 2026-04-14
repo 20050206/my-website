@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>未来科技探索者</title>
+  <style>
+    /* 全局样式 */
+    :root {
+      --bg: #090b10;
+      --surface: #11151f;
+      --surface-strong: #171d2a;
+      --text: #e7ecff;
+      --muted: #8d97b7;
+      --accent: #69d2ff;
+      --accent-strong: #8f6cff;
+      --glow: rgba(105, 210, 255, 0.35);
+      --radius: 24px;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background: radial-gradient(circle at top, rgba(105, 210, 255, 0.1), transparent 28%),
+                  linear-gradient(180deg, #0c1119 0%, #080a10 100%);
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    .page {
+      display: none;
+      padding: 40px 24px 60px;
+      animation: fadeIn 0.4s ease forwards;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(18px);
+      background: rgba(9, 11, 16, 0.8);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 24px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+    }
+
+    .logo span {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(45deg, #69d2ff, #8f6cff);
+      box-shadow: 0 0 20px rgba(105, 210, 255, 0.45);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links button {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.04);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .nav-links button.active,
+    .nav-links button:hover {
+      color: var(--text);
+      background: rgba(105, 210, 255, 0.15);
+      box-shadow: 0 0 18px rgba(105, 210, 255, 0.15);
+    }
+
+    .section-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 28px;
+      font-size: 1.1rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 44px;
+      height: 1px;
+      background: rgba(105, 210, 255, 0.45);
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(15, 21, 34, 0.98), rgba(15, 21, 34, 0.9));
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 32px;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(105, 210, 255, 0.18);
+    }
+
+    .profile-grid {
+      display: grid;
+      gap: 28px;
+      grid-template-columns: minmax(0, 1.2fr) minmax(320px, 1fr);
+      align-items: center;
+    }
+
+    .profile-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(105, 210, 255, 0.09);
+      color: var(--accent);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .profile-label::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 16px rgba(105, 210, 255, 0.5);
+    }
+
+    .profile-title {
+      font-size: clamp(2.3rem, 4vw, 4rem);
+      margin: 0 0 16px;
+      line-height: 1;
+    }
+
+    .profile-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .profile-tag {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .profile-copy {
+      max-width: 700px;
+      font-size: 1.05rem;
+      color: rgba(231, 236, 255, 0.88);
+      position: relative;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .profile-copy:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0 40px rgba(105, 210, 255, 0.08);
+    }
+
+    .profile-copy::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      pointer-events: none;
+      box-shadow: inset 0 0 60px rgba(105, 210, 255, 0.05);
+    }
+
+    .profile-visual {
+      position: relative;
+      min-height: 420px;
+      background: radial-gradient(circle at top, rgba(105, 210, 255, 0.18), transparent 28%),
+                  linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(15, 21, 34, 0.95));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 32px;
+      overflow: hidden;
+    }
+
+    .profile-visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 20%, rgba(105, 210, 255, 0.15), transparent 22%),
+                  radial-gradient(circle at 70% 70%, rgba(143, 108, 255, 0.12), transparent 25%);
+    }
+
+    .profile-card {
+      position: absolute;
+      inset: 32px;
+      border-radius: 28px;
+      padding: 28px;
+      background: rgba(9, 11, 16, 0.83);
+      border: 1px solid rgba(105, 210, 255, 0.18);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
+      display: grid;
+      gap: 20px;
+    }
+
+    .profile-card h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+    }
+
+    .profile-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .profile-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      color: #b3c8ff;
+      width: fit-content;
+      margin-top: auto;
+    }
+
+    .profile-badge span {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #69d2ff;
+      box-shadow: 0 0 18px rgba(105, 210, 255, 0.35);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 22px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 32px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(105, 210, 255, 0.4), transparent 70%);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 26px 26px 26px 70px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: 28px;
+      top: 30px;
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 18px rgba(105, 210, 255, 0.35);
+    }
+
+    .timeline-item h3 {
+      margin-top: 0;
+      margin-bottom: 12px;
+      font-size: 1.3rem;
+      color: var(--text);
+    }
+
+    .timeline-content {
+      display: grid;
+      gap: 14px;
+      color: var(--muted);
+    }
+
+    .timeline-content strong {
+      color: var(--text);
+    }
+
+    .placeholder {
+      border-radius: 20px;
+      min-height: 180px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.1));
+      border: 1px dashed rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(231, 236, 255, 0.42);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.85rem;
+    }
+
+    .media-showcase {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .image-placeholder {
+      border-radius: 20px;
+      min-height: 180px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.1));
+      border: 1px dashed rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(231, 236, 255, 0.42);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.85rem;
+    }
+
+    .video-placeholder {
+      min-height: 220px;
+      background: #0b0d12;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: grid;
+      place-items: center;
+      color: rgba(231, 236, 255, 0.45);
+      font-size: 0.92rem;
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .chat-panel {
+      display: grid;
+      gap: 20px;
+    }
+
+    .chat-window {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 28px;
+      min-height: 520px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-messages {
+      padding: 22px;
+      flex: 1;
+      overflow-y: auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    .message {
+      max-width: 78%;
+      padding: 16px 18px;
+      border-radius: 22px;
+      position: relative;
+      line-height: 1.6;
+      word-break: break-word;
+      animation: slideIn 0.25s ease;
+    }
+
+    .message.user {
+      margin-left: auto;
+      background: rgba(105, 210, 255, 0.15);
+      border: 1px solid rgba(105, 210, 255, 0.24);
+      color: #eaf8ff;
+    }
+
+    .message.assistant {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text);
+    }
+
+    .message.system {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      animation: blink 1s infinite;
+    }
+
+    .message span {
+      display: block;
+      opacity: 0.82;
+      font-size: 0.95rem;
+    }
+
+    .chat-input {
+      display: grid;
+      gap: 12px;
+      padding: 22px;
+      background: rgba(10, 12, 18, 0.96);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .chat-input-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+    }
+
+    .chat-input input {
+      width: 100%;
+      padding: 16px 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      outline: none;
+    }
+
+    .chat-input input::placeholder {
+      color: rgba(231, 236, 255, 0.46);
+    }
+
+    .chat-input button {
+      border: none;
+      border-radius: 16px;
+      padding: 0 24px;
+      background: linear-gradient(135deg, #69d2ff, #8f6cff);
+      color: #06101b;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .chat-input button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 36px rgba(105, 210, 255, 0.22);
+    }
+
+    .small-note {
+      color: var(--muted);
+      font-size: 0.95rem;
+      text-align: right;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0.5; }
+    }
+
+    @media (max-width: 900px) {
+      .profile-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline-item {
+        padding-left: 24px;
+      }
+
+      .timeline::before {
+        left: 18px;
+      }
+
+      .timeline-item::before {
+        left: 12px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="navbar container">
+      <div class="logo">
+        <span></span>
+        <div>未来科技探索者</div>
+      </div>
+      <div class="nav-links">
+        <button class="nav-btn active" data-target="profile">个人名片</button>
+        <button class="nav-btn" data-target="learning">学习复盘</button>
+        <button class="nav-btn" data-target="assistant">AI 问答</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="profile" class="page active">
+      <div class="section-title">Profile</div>
+      <div class="profile-grid">
+        <div class="card">
+          <div class="profile-label">个人名片区</div>
+          <h1 class="profile-title">未来ai科技探索者</h1>
+          <p style="margin: 0 0 18px; color: rgba(231, 236, 255, 0.78); font-size: 1.05rem;">
+            我是西瓜吹雪🦋
+          </p>
+          <div class="profile-tags">
+            <span class="profile-tag">新媒体运营师</span>
+            <span class="profile-tag">意念编程初学者</span>
+            <span class="profile-tag">玄学科普推广人</span>
+          </div>
+          <div class="profile-copy">
+            我是一名热爱科技与表达的人，喜欢把复杂的创新理念变成可触达的视觉内容。愿在深色科技空间中，用文字和代码探索未来，创造属于自己的神秘光带。
+          </div>
+        </div>
+
+        <div class="profile-visual card">
+          <div class="profile-card">
+            <h3>个人数据矩阵</h3>
+            <p>年龄：21</p>
+            <p>角色：探索者 / 记录者 / 策划者</p>
+            <p>专长：内容搭建、工具测试、交互体验设计</p>
+            <div class="profile-badge"><span></span>科技风格</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="learning" class="page">
+      <div class="section-title">Learning Log</div>
+      <div class="timeline">
+        <article class="timeline-item card" style="backdrop-filter: blur(10px); background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(105, 210, 255, 0.15); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);">
+          <h3>启蒙阶段 —— 如何科学地上网学习 AI</h3>
+          <div class="timeline-content">
+            <p><strong>学到了什么：</strong>迈出接触世界级 AI 的第一步，成功搞定了科学上网的网络环境，打破了信息壁垒。同时初步了解了 JSON 格式等概念，明白了如何结构化地下达指令。</p>
+            <p><strong>我的复盘：</strong>搞定网络环境是通向 AI 时代的第一张门票。只有看到了更广阔的赛博世界，才能真正利用好大语言模型为我所用。</p>
+          </div>
+        </article>
+
+        <article class="timeline-item card" style="backdrop-filter: blur(10px); background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(105, 210, 255, 0.15); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);">
+          <h3>视觉探索 —— AI 图像与视频实战</h3>
+          <div class="timeline-content">
+            <p><strong>学到了什么：</strong>深入体验了多模态大模型的视觉生成能力，为后续的玄学科普网站搭建和传媒短视频的内容制作，积累了核心的视觉素材与灵感。</p>
+            <div class="media-showcase">
+              <div class="image-placeholder" style="backdrop-filter: blur(10px); background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(105, 210, 255, 0.2);">
+                西瓜吹雪的作品待上传...
+              </div>
+              <div class="video-placeholder" style="backdrop-filter: blur(10px); background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(105, 210, 255, 0.2);">
+                西瓜吹雪的作品待上传...
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="timeline-item card" style="backdrop-filter: blur(10px); background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(105, 210, 255, 0.15); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);">
+          <h3>基石阶段 —— GitHub 寻宝与代码环境搭建</h3>
+          <div class="timeline-content">
+            <p><strong>学到了什么：</strong>成功注册了 GitHub 账号，学会使用 'Awesome' 魔法词寻找顶级开源项目。并在全中文的 VSCode 中成功配置了 AI 编程助手，正式开启意念编程之路。</p>
+            <p><strong>我的复盘：</strong>配环境是极其考验心态的一关。遇到 Token 验证失败等网络阻断时，绝不死磕，灵活转换思路寻找最优解（比如切换通义灵码等工具），这才是真正的极客精神！</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="assistant" class="page">
+      <div class="section-title">AI Q&amp;A Interface</div>
+      <div class="chat-panel">
+        <div class="chat-window">
+          <div class="chat-messages" id="chatMessages">
+            <div class="message assistant">
+              <span>你好！我是西瓜吹雪的专属数字分身。我已经加载了主人的最新知识库（包含科学上网、多模态AI、Vibe-coding等），请问你想了解关于她的什么经历？</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-input">
+          <div class="chat-input-row">
+            <input id="chatInput" type="text" placeholder="请在这里输入你的问题..." />
+            <button id="sendBtn">发送</button>
+          </div>
+          <div class="small-note">这是一个前端 UI 演示，未来可以替换成真实 RAG 知识库请求或 HTTP API 调用。</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const navButtons = document.querySelectorAll('.nav-btn');
+    const pages = document.querySelectorAll('.page');
+    const chatMessages = document.getElementById('chatMessages');
+    const chatInput = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendBtn');
+
+    function openPage(pageId) {
+      pages.forEach((page) => {
+        page.classList.toggle('active', page.id === pageId);
+      });
+      navButtons.forEach((button) => {
+        button.classList.toggle('active', button.dataset.target === pageId);
+      });
+    }
+
+    navButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        openPage(btn.dataset.target);
+      });
+    });
+
+    function addMessage(text, role) {
+      const message = document.createElement('div');
+      message.className = `message ${role}`;
+      message.innerHTML = `<span>${text}</span>`;
+      chatMessages.appendChild(message);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+      return message;
+    }
+
+    function simulateReply() {
+      const systemMsg = addMessage('[系统提示] 正在通过 HTTP 请求检索本地 RAG 知识库...', 'system');
+      setTimeout(() => {
+        systemMsg.remove();
+        addMessage('根据西瓜吹雪的专属知识库检索结果：她年仅 21 岁就已经掌握了利用大白话指挥 AI 写代码（Vibe-coding）的极客技能，并成功跨越了网络壁垒！😎', 'assistant');
+      }, 1500);
+    }
+
+    function sendChat() {
+      const text = chatInput.value.trim();
+      if (!text) return;
+      addMessage(text, 'user');
+      chatInput.value = '';
+      chatInput.focus();
+      simulateReply();
+    }
+
+    sendBtn.addEventListener('click', sendChat);
+    chatInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        sendChat();
+      }
+    });
+  </script>
+</body>
+</html>
